@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вечері на тиждень</title>
+<meta name="claude:search" content="Теплий стриманий планувальник вечерь на тиждень для двох у стилі застосунку iPhone: дні тижня, рецепти з інгредієнтами й простими кроками, страви на газову конфорку без світла. Список покупок на тиждень з галочками, копіюванням і посиланнями на пошук товарів у Сільпо. Схоже на меню-планер або кулінарну книжку.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Вечері">
+<meta name="theme-color" content="#fbf4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4ec,#17120f);--cell:light-dark(#fff,#241d19);--ink:light-dark(#2a211c,#f7efe7);
+--sec:light-dark(#86766a,#b3a296);--sep:light-dark(#eaded2,#3a302a);--fill:light-dark(#f3e6d9,#2e2621);
+--acc:light-dark(#e2643f,#ff8a66);--tint:light-dark(#fde6dc,#3a2219);--herb:light-dark(#e7efdf,#1f2a1c);--herbInk:light-dark(#3d5a2c,#b9d6a3);
+--bar:light-dark(rgba(255,250,245,.92),rgba(28,22,19,.92))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 96px) max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:.01em;margin:8px 4px 4px}
+.sub{color:var(--sec);font-size:15px;margin:0 4px 16px}
+h2{font-size:22px;line-height:1.2;font-weight:700;margin:20px 4px 8px}
+.cap{font-size:13px;color:var(--sec);margin:22px 16px 6px}
+.foot{font-size:13px;color:var(--sec);margin:6px 16px 0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--cell);border-radius:12px;padding:3px}
+.days button{font:inherit;border:0;background:transparent;color:var(--ink);border-radius:9px;min-height:52px;padding:4px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.days b{font-size:15px;font-weight:600}.days small{font-size:11px;color:var(--sec)}
+.days button[aria-pressed=true]{background:var(--acc);color:#fff}.days button[aria-pressed=true] small{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px}
+.meta span{font-size:13px;color:var(--ink);background:var(--tint);border-radius:7px;padding:4px 9px}
+.note{font-size:15px;color:var(--sec);margin:10px 4px 0}
+.list{background:var(--cell);border-radius:12px;overflow:hidden;margin:0;padding:0;list-style:none}
+.list li{position:relative}
+.list li+li::before{content:"";position:absolute;top:0;left:52px;right:0;border-top:.5px solid var(--sep)}
+.list.plain li+li::before{left:16px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;min-height:46px;cursor:pointer}
+.row input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;border:1.5px solid var(--sep);border-radius:50%;margin:0;display:grid;place-content:center;cursor:pointer}
+.row input:checked{background:var(--acc);border-color:var(--acc)}
+.row input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.row input:checked~.t{color:var(--sec);text-decoration:line-through}
+.sp{flex-wrap:wrap;cursor:default;gap:4px 14px}.sp b{width:100%;font-weight:600}
+.t{flex:1}.q{color:var(--sec);white-space:nowrap;font-size:15px}
+.n{color:var(--sec);font-variant-numeric:tabular-nums;margin-right:4px}
+.go{flex:none;font-size:15px;color:var(--acc);text-decoration:none;padding:10px 0 10px 8px;min-height:44px;display:flex;align-items:center}
+.text{background:var(--herb);color:var(--herbInk);border-radius:12px;padding:12px 16px;margin:0;font-size:15px}
+.text b{font-weight:600}
+.cell{font:inherit;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:12px 16px;min-height:56px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.cell .t small{display:block;font-size:14px;color:var(--sec)}
+.cell .chev{color:var(--sep);font-size:22px}
+.cell[aria-pressed=true] .t>span{color:var(--acc)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 4px}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:12px;min-height:48px;padding:10px;cursor:pointer;background:var(--cell);color:var(--acc);text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.btn.pri{background:var(--acc);color:#fff}
+.prog{height:4px;background:var(--fill);border-radius:2px;margin:12px 4px 0;overflow:hidden}.prog div{height:100%;background:var(--acc);transition:width .2s}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--sep);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 4px) max(8px,env(safe-area-inset-left,0px));z-index:5}
+.tabs button{font:inherit;font-size:11px;font-weight:500;border:0;background:transparent;color:var(--sec);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;cursor:pointer}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:var(--acc)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:15px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="v-week">
+<h1>Вечері</h1>
+<p class="sub">Меню вечерь на тиждень</p>
+<div class="days" id="days"></div>
+<div id="rec"></div>
+</section>
+
+<section id="v-gas" hidden>
+<h1>Немає світла</h1>
+<p class="sub">Одна каструля на газовій конфорці.</p>
+<ul class="list plain" id="gasList"></ul>
+<p class="foot">Тримай вдома запас: пельмені в морозилці, тушонку, тунець, крупи.</p>
+<div id="gasRec"></div>
+</section>
+
+<section id="v-shop" hidden>
+<h1>Покупки</h1>
+<p class="sub" id="cnt"></p>
+<div class="acts">
+<button class="btn pri" id="copy">Копіювати список</button>
+<button class="btn" id="reset">Зняти галочки</button>
+</div>
+<div class="prog"><div id="bar" style="width:0"></div></div>
+<p class="foot">«Сільпо» поруч з товаром відкриває пошук цього товару в Сільпо. Додай потрібне в кошик і повернись сюди відмітити.</p>
+<div id="shop"></div>
+</section>
+</main>
+
+<nav class="tabs" role="tablist">
+<button role="tab" id="t-week" data-v="week" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Тиждень</button>
+<button role="tab" id="t-gas" data-v="gas" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 2 1.5 3 3 3-1-3 0-6 0-8z"/></svg>Без світла</button>
+<button role="tab" id="t-shop" data-v="shop" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Покупки</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const R={
+r1:{t:"Курячі стегна з картоплею в аерогрилі",tool:"Аерогриль",time:"35 хв",por:"на 1 вечір",pr:45,
+i:[["Куряче стегно без кістки",500,"г","М'ясо"],["Картопля",600,"г","Овочі"],["Солодкий перець",1,"шт","Овочі"],["Часник",2,"зубч.","Овочі"],["Капуста білокачанна",300,"г","Овочі"],["Морква",1,"шт","Овочі"],["Гірчиця",1,"ч. л.","Інше"],["Мед",1,"ч. л.","Інше"],["Олія",2,"ст. л.","Є вдома"],["Паприка, сіль, чорний перець",null,"","Є вдома"]],
+s:["Картоплю помий і наріж часточками, шкірку можна не чистити. Змішай з ложкою олії, сіллю й паприкою.","Картоплю в аерогриль, 200°C, 10 хвилин.","Поки чекаєш: курку натри сіллю, паприкою й часником, перець наріж смужками.","Додай курку й перець до картоплі, ще 15–18 хв при 200°C. На середині струсни кошик.","Салат: тонко наріж капусту, натри моркву, посоли й пом'ни руками, заправ ложкою олії."],
+tip:"Філе чи гомілка теж підійдуть. Гомілкам дай на 5 хв більше."},
+r2:{t:"Гречка з яловичим фаршем і овочами",tool:"Плита, одна каструля",time:"45 хв",por:"на 2 вечері",pr:45,
+i:[["Яловичий фарш",800,"г","М'ясо"],["Гречка",400,"г","Крупи і макарони"],["Цибуля",2,"шт","Овочі"],["Морква",2,"шт","Овочі"],["Солодкий перець",1,"шт","Овочі"],["Сметана 15%",200,"г","Молочне"],["Кріп або петрушка",1,"пучок","Овочі"],["Олія",1,"ст. л.","Є вдома"],["Сіль, чорний перець",null,"","Є вдома"]],
+s:["Цибулю й моркву наріж, обсмаж в олії в глибокій каструлі 5 хв.","Додай фарш, розбий лопаткою, смаж 7–8 хв, поки посіріє.","Додай нарізаний перець, промиту гречку, 800 мл води і сіль. Перемішай.","Накрий кришкою, найменший вогонь, 20 хв. Не мішай.","Вимкни й дай постояти 10 хв. Подавай зі сметаною і зеленню."],
+tip:"Половину одразу в контейнер і в холодильник, завтра тільки розігріти. Можна зварити і на газовій конфорці."},
+r3:{t:"Яловичий стейк з булгуром і броколі",tool:"Плита + аерогриль",time:"30 хв",por:"на 1 вечір",pr:55,
+i:[["Яловичий стейк (рибай, стриплойн або денвер)",500,"г","М'ясо"],["Булгур",160,"г","Крупи і макарони"],["Броколі заморожена",400,"г","Заморожене"],["Часник",2,"зубч.","Овочі"],["Вершкове масло",10,"г","Молочне"],["Олія",1,"ст. л.","Є вдома"],["Сіль, чорний перець",null,"","Є вдома"]],
+s:["Дістань стейки за 30 хв до готування, обсуши серветкою, посоли.","Булгур залий 320 мл води, посоли, вари під кришкою 15 хв на малому вогні.","Броколі, не розморожуючи, збризни олією, посоли й в аерогриль: 180°C, 12 хв.","Розігрій сковороду до максимуму, ледь змасти олією. Смаж стейки по 3–4 хв з кожного боку.","Наостанок кинь масло й роздавлений часник, полий ними стейки. Дай відпочити 5 хв і наріж."],
+tip:"Стейки можна купити наперед і заморозити. Розморожуй у холодильнику з ночі."},
+r4:{t:"Курка теріякі з рисом і овочами",tool:"Плита",time:"35 хв",por:"на 2 вечері",pr:60,
+i:[["Куряче філе або стегно",1000,"г","М'ясо"],["Рис",400,"г","Крупи і макарони"],["Солодкий перець",2,"шт","Овочі"],["Овочева суміш заморожена",400,"г","Заморожене"],["Соєвий соус",6,"ст. л.","Інше"],["Мед",2,"ст. л.","Інше"],["Часник",3,"зубч.","Овочі"],["Лимон",1,"шт","Овочі"],["Олія",1,"ст. л.","Є вдома"],["Кунжут, за бажанням",null,"","Є вдома"]],
+s:["Рис промий, залий 800 мл води, посоли, вари під кришкою 15–18 хв на малому вогні.","Курку наріж кубиками, перець смужками.","Соус: соєвий соус, мед, вичавлений часник і 4 ст. л. води, перемішай.","Обсмаж курку на сковороді 6–7 хв, додай перець і заморожені овочі, ще 5 хв.","Влий соус і помішуй 2 хв, поки загусне. Подавай з рисом, посип кунжутом."],
+tip:"Рис і курку на завтра тримай в окремих контейнерах, так рис не розкисне."},
+r5:{t:"Яловичі котлети в аерогрилі з пюре",tool:"Аерогриль + плита",time:"50 хв",por:"на 2 вечері",pr:40,
+i:[["Яловичий фарш",1000,"г","М'ясо"],["Яйця",2,"шт","Молочне"],["Цибуля",2,"шт","Овочі"],["Картопля",1400,"г","Овочі"],["Молоко",200,"мл","Молочне"],["Вершкове масло",40,"г","Молочне"],["Квашена капуста",600,"г","Овочі"],["Сіль, чорний перець",null,"","Є вдома"]],
+s:["Картоплю почисть, наріж великими шматками і вари в підсоленій воді 20 хв.","Цибулю дрібно натри, змішай з фаршем, яйцем, сіллю й перцем. Зліпи 12 котлет.","Котлети в аерогриль у дві партії, 190°C, 14–16 хв кожна. Переверни на 8-й хвилині.","Злий воду з картоплі, додай гаряче молоко й масло, розімни.","Подавай з квашеною капустою, заправленою олією."],
+tip:"Половину котлет і пюре одразу в контейнери. У неділю котлети розігрій в аерогрилі 5 хв при 180°C, пюре в мікрохвильовці з ложкою молока."},
+g1:{t:"Пельмені зі сметаною і хрусткою нарізкою",tool:"Газова конфорка",time:"15 хв",por:"на 1 вечір",pr:35,
+i:[["Пельмені м'ясні",800,"г","Заморожене"],["Сметана 15%",150,"г","Молочне"],["Солодкий перець",1,"шт","Овочі"],["Морква",1,"шт","Овочі"],["Сіль, лавровий лист",null,"","Є вдома"]],
+s:["Закип'яти 2 л води, посоли, кинь лавровий лист.","Всип пельмені й одразу помішай, щоб не прилипли.","Після того як спливуть, вари 5–7 хв, або як написано на пачці.","Поки варяться, наріж перець і моркву соломкою.","Подавай зі сметаною, нарізка поруч."],
+tip:"Для білка обирай пельмені, де м'яса від 40% за етикеткою."},
+g2:{t:"Кускус з тунцем і кукурудзою",tool:"Газова конфорка",time:"10 хв",por:"на 1 вечір",pr:40,
+i:[["Кускус",200,"г","Крупи і макарони"],["Тунець консервований",2,"банки","Консерви"],["Кукурудза консервована",1,"банка","Консерви"],["Солодкий перець",1,"шт","Овочі"],["Олія",1,"ст. л.","Є вдома"],["Сіль",null,"","Є вдома"]],
+s:["Закип'яти 300 мл води з сіллю і ложкою олії.","Зніми з вогню, всип кускус, накрий кришкою на 5 хв.","Розпуши виделкою.","Додай тунець, кукурудзу й нарізаний перець, перемішай."],
+tip:"Найшвидша вечеря: вогонь потрібен лише щоб закип'ятити воду."},
+g3:{t:"Гречка з яловичою тушонкою",tool:"Газова конфорка",time:"25 хв",por:"на 1 вечір",pr:50,
+i:[["Гречка",200,"г","Крупи і макарони"],["Яловича тушонка",1,"банка","Консерви"],["Цибуля",1,"шт","Овочі"],["Сіль",null,"","Є вдома"]],
+s:["Гречку промий, залий 400 мл води, посоли.","Вари під кришкою 15 хв на малому вогні.","Додай тушонку й дрібно нарізану цибулю, перемішай.","Прогрій ще 3 хв під кришкою."],
+tip:"Бери тушонку, де першим у складі стоїть яловичина, а не жир."},
+g4:{t:"Макарони з копченою куркою і сиром",tool:"Газова конфорка",time:"15 хв",por:"на 1 вечір",pr:55,
+i:[["Макарони",200,"г","Крупи і макарони"],["Копчена або запечена куряча грудка",300,"г","М'ясо"],["Твердий сир",80,"г","Молочне"],["Солодкий перець",1,"шт","Овочі"],["Сіль",null,"","Є вдома"]],
+s:["Закип'яти воду, посоли, вари макарони 9–10 хв.","Злий воду, у ту ж каструлю кинь нарізану курку й перець.","Прогрій 2 хв, помішуючи.","Посип тертим сиром і накрий на хвилину, щоб розплавився."],
+tip:"Готову грудку легко тримати в холодильнику кілька днів на такий випадок."}
+};
+const CHEF={
+r1:"Додай у маринад 1 ч. л. гірчиці й 1 ч. л. меду. Гірчиця тримає сік у м'ясі, мед дає рум'яну скоринку. А курку викладай шкіркою або гладким боком догори.",
+r2:"Фарш перші 3 хв не чіпай лопаткою: нехай схопиться темною скоринкою. Саме вона дає глибокий м'ясний смак. Перед подачею вмішай у гречку 10 г вершкового масла.",
+r3:"Сіль за 30 хв до смаження, а чорний перець лише після: на гарячій сковороді він горить і гірчить. Булгур перед варінням підсмаж сухим 2 хв, з'явиться горіховий аромат.",
+r4:"Курку смаж у дві партії на дуже гарячій сковороді. Якщо покласти все одразу, вона тушкується і блідне. Наприкінці вичави в соус трохи лимона, він освіжить солодкість.",
+r5:"Додай у фарш 2 ст. л. крижаної води, котлети будуть соковиті. Пюре мни товкачкою, не блендером, інакше воно стане клейким.",
+g1:"Злий воду, кинь у ту ж каструлю ложку масла й обсмаж пельмені 2 хв, щоб підрум'янились. Смак як у ресторані.",
+g2:"Вичави в кускус сік половини лимона й додай трохи зеленої цибулі. Кислота робить консерви на смак свіжими.",
+g3:"Спершу розтопи в каструлі жир з тушонки й підсмаж на ньому цибулю 3 хв, а вже потім гречку з водою. Аромат зовсім інший.",
+g4:"Залиш півсклянки води від макаронів і влий разом із сиром. Крохмаль у воді зробить гладкий соус замість грудок."
+};
+
+const DAYS=[["Пн","Понеділок","r1",0],["Вт","Вівторок","r2",0],["Ср","Середа","r2",1],["Чт","Четвер","r4",0],["Пт","П'ятниця","r4",1],["Сб","Субота","r5",0],["Нд","Неділя","r5",1]];
+const GAS=["g1","g2","g3","g4"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let saved={};try{saved=JSON.parse(localStorage.getItem("dinner-v1")||"{}")}catch(e){}
+const S={view:saved.view||"week",day:saved.day??((new Date().getDay()+6)%7),gas:saved.gas||"g1",ck:saved.ck||{}};
+const save=()=>{try{localStorage.setItem("dinner-v1",JSON.stringify(S))}catch(e){}};
+const fmt=(q,u)=>q==null?"":(u==="г"&&q>=1000?(q/1000).toLocaleString("uk")+" кг":q+" "+u);
+const query=n=>n.split(/[(,]| або /)[0].trim();
+const silpo=n=>"https://silpo.ua/search?find="+encodeURIComponent(query(n));
+const ck=(key,inner,link)=>`<li><label class="row"><input type="checkbox" data-k="${esc(key)}" ${S.ck[key]?"checked":""}>${inner}${link?`<a class="go" href="${esc(link)}" target="_blank" rel="noopener">Сільпо</a>`:""}</label></li>`;
+
+const r10=x=>Math.round(x/10)*10;
+function split(r){
+ const days=/2 вечері/.test(r.por)?2:1,me=.6,her=.4;
+ const meat=r.i.find(x=>(x[3]==="М'ясо"||/Пельмені/.test(x[0]))&&x[2]==="г");
+ const side=r.i.find(x=>x[3]==="Крупи і макарони"&&x[2]==="г")||r.i.find(x=>/^Картопля/.test(x[0]));
+ const rows=[];
+ if(meat)rows.push([meat[0].split(/[(,]| або /)[0].trim(),meat[1]/days]);
+ if(side)rows.push([side[0],side[1]/days]);
+ const cell=(k)=>rows.map(x=>`<span class="q">${esc(x[0])}: ${r10(x[1]*k)} г</span>`).join("")+`<span class="q">білок ≈ ${Math.round(r.pr*2*k)} г</span>`;
+ return `<ul class="list plain"><li><div class="row sp"><b>Тимур</b>${cell(me)}</div></li><li><div class="row sp"><b>Юля</b>${cell(her)}</div></li></ul>
+ <p class="foot">Розкладай приблизно 3 частини до 2. Вага м'яса і гарніру сира, до готування.${days===2?" Друга половина на завтра ділиться так само.":""}</p>`;
+}
+function recipe(id,note){
+ const r=R[id];
+ return `<h2>${esc(r.t)}</h2>
+ <div class="meta"><span>${esc(r.time)}</span><span>${esc(r.tool)}</span><span>${esc(r.por)}</span><span>≈ ${r.pr*2} г білка на двох за вечір</span></div>
+ ${note?`<p class="note">${esc(note)}</p>`:""}
+ <p class="cap">Порції на один вечір</p>
+ ${split(r)}
+ <p class="cap">Інгредієнти</p>
+ <ul class="list">${r.i.map((x,k)=>ck(id+"-i"+k,`<span class="t">${esc(x[0])}</span><span class="q">${esc(fmt(x[1],x[2]))}</span>`)).join("")}</ul>
+ <p class="cap">Приготування</p>
+ <ul class="list">${r.s.map((x,k)=>ck(id+"-s"+k,`<span class="t"><span class="n">${k+1}.</span>${esc(x)}</span>`)).join("")}</ul>
+ <p class="cap">Прийом шефа</p>
+ <p class="text">${esc(CHEF[id])}</p>
+ <p class="foot">${esc(r.tip)}</p>`;
+}
+function drawWeek(){
+ $("days").innerHTML=DAYS.map((d,n)=>`<button data-d="${n}" aria-pressed="${S.day===n}" aria-label="${esc(d[1])}"><b>${d[0]}</b><small>${DAYS[n+1]&&DAYS[n+1][2]===d[2]&&!d[3]?"на 2 дні":"&nbsp;"}</small></button>`).join("");
+ const d=DAYS[S.day],nx=DAYS[S.day+1];
+ const note=d[3]?`${d[1]}: розігріваємо вчорашнє, нічого не готуємо.`:(nx&&nx[2]===d[2]?`${d[1]}: готуємо одразу на два вечори.`:"");
+ $("rec").innerHTML=recipe(d[2],note);
+}
+function drawGas(){
+ $("gasList").innerHTML=GAS.map(g=>`<li><button class="cell" data-g="${g}" aria-pressed="${S.gas===g}"><span class="t"><span>${esc(R[g].t)}</span><small>${esc(R[g].time)} · ≈ ${R[g].pr} г білка</small></span><span class="chev">›</span></button></li>`).join("");
+ $("gasRec").innerHTML=recipe(S.gas,"");
+}
+let shopItems=[];
+function drawShop(){
+ const ids=[...new Set(DAYS.filter(d=>!d[3]).map(d=>d[2]))],m=new Map();
+ ids.forEach(id=>R[id].i.forEach(x=>{const k=x[0]+"|"+x[2];const o=m.get(k)||{n:x[0],u:x[2],q:x[1],c:x[3]};if(m.has(k)&&x[1]!=null)o.q+=x[1];m.set(k,o)}));
+ const stock=GAS.flatMap(g=>R[g].i.filter(x=>x[3]!=="Є вдома"&&x[3]!=="Овочі").map(x=>({n:x[0],u:x[2],q:x[1],c:"Запас на випадок без світла"})));
+ shopItems=[...m.values(),...stock];
+ const order=["М'ясо","Овочі","Заморожене","Крупи і макарони","Молочне","Інше","Консерви","Запас на випадок без світла","Є вдома"];
+ $("shop").innerHTML=order.map(c=>[c,shopItems.filter(o=>o.c===c)]).filter(g=>g[1].length).map(([c,l])=>`<p class="cap">${c==="Є вдома"?"Перевір, чи є вдома":esc(c)}</p><ul class="list">${l.map(o=>ck("shop-"+o.n+"|"+o.u,`<span class="t">${esc(o.n)}</span><span class="q">${esc(fmt(o.q,o.u))}</span>`,silpo(o.n))).join("")}</ul>`).join("");
+ count();
+}
+function count(){
+ const b=[...$("shop").querySelectorAll("input")],d=b.filter(x=>x.checked).length;
+ $("bar").style.width=(b.length?d/b.length*100:0)+"%";$("cnt").textContent=`На тиждень. Куплено ${d} з ${b.length}.`;
+}
+let tt;
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+function show(){
+ for(const v of["week","gas","shop"]){$("v-"+v).hidden=S.view!==v;$("t-"+v).setAttribute("aria-selected",S.view===v)}
+ if(S.view==="week")drawWeek();else if(S.view==="gas")drawGas();else drawShop();
+ save();
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.view=b.dataset.v;show();scrollTo(0,0)}});
+$("days").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b){S.day=+b.dataset.d;show()}});
+$("gasList").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){S.gas=b.dataset.g;show();$("gasRec").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
+document.addEventListener("click",e=>{if(e.target.closest(".go"))e.stopPropagation()},true);
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;if(e.target.checked)S.ck[k]=1;else delete S.ck[k];save();if(k.startsWith("shop-"))count()});
+$("reset").addEventListener("click",()=>{for(const k in S.ck)if(k.startsWith("shop-"))delete S.ck[k];show();toast("Галочки знято")});
+$("copy").addEventListener("click",async()=>{
+ const left=shopItems.filter(o=>o.c!=="Є вдома"&&!S.ck["shop-"+o.n+"|"+o.u]);
+ const txt="Покупки на тиждень:\n"+left.map(o=>"• "+o.n+(o.q!=null?" — "+fmt(o.q,o.u):"")).join("\n");
+ try{await navigator.clipboard.writeText(txt);toast("Список скопійовано")}catch(e){toast("Не вдалося скопіювати")}
+});
+const h=window.claude&&window.claude.hot;
+if(h){h.snapshot(()=>S);h.ready(d=>{if(d&&d.view)Object.assign(S,d);show()})}else show();
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
